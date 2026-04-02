@@ -13,7 +13,7 @@ double get_time() {
 
 const int MAXN = (1 << 24);
 double a[MAXN];
-double tmp_buf[MAXN];  // 全局buffer，替代static局部数组
+double tmp_buf[MAXN];  
 
 void init(int n) {
     for (int i = 0; i < n; i++)
@@ -66,7 +66,7 @@ double sum_recursive(double* arr, int n) {
     return tmp_buf[0];
 }
 
-// 关键修复：用volatile指针防止编译器消除计算
+//用volatile指针防止编译器消除计算
 volatile double sink;
 
 int main() {
@@ -134,7 +134,7 @@ int main() {
              << time_naive / time_4way << "x" << endl;
     }
 
-    // 正确性验证（英文，避免乱码）
+    // 正确性验证
     cout << "\n=== Correctness Check (n=1024) ===" << endl;
     int n = 1024;
     init(n);

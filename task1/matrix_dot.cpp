@@ -12,13 +12,13 @@ double get_time() {
     return tv.tv_sec * 1e6 + tv.tv_usec;
 }
 
-const int MAXN = 4096;  // 最大矩阵规模
-double b[MAXN][MAXN];   // 矩阵
-double a[MAXN];          // 向量
-double sum_naive[MAXN];  // 平凡算法结果
-double sum_opt[MAXN];    // 优化算法结果
+const int MAXN = 4096;  
+double b[MAXN][MAXN];  
+double a[MAXN];          
+double sum_naive[MAXN];  
+double sum_opt[MAXN];    
 
-// 初始化：A[i][j] = i + j，a[i] = i，方便验证正确性
+// 初始化：A[i][j] = i + j，a[i] = i
 void init(int n) {
     for (int i = 0; i < n; i++) {
         a[i] = i;
@@ -27,22 +27,22 @@ void init(int n) {
     }
 }
 
-// 平凡算法：逐列访问（列主序访问，cache不友好）
+// 平凡算法：逐列访问
 void naive(int n) {
     for (int i = 0; i < n; i++) {
         sum_naive[i] = 0.0;
         for (int j = 0; j < n; j++)
-            sum_naive[i] += b[j][i] * a[j];  // 按列访问b，跨行跳跃
+            sum_naive[i] += b[j][i] * a[j];  
     }
 }
 
-// Cache优化算法：逐行访问（行主序访问，cache友好）
+// Cache优化算法：逐行访问
 void optimized(int n) {
     for (int i = 0; i < n; i++)
         sum_opt[i] = 0.0;
     for (int j = 0; j < n; j++)
         for (int i = 0; i < n; i++)
-            sum_opt[i] += b[j][i] * a[j];    // 按行访问b，空间局部性好
+            sum_opt[i] += b[j][i] * a[j];   
 }
 
 // 验证两种算法结果是否一致
@@ -54,12 +54,7 @@ bool verify(int n) {
 }
 
 int main() {
-    // 测试的问题规模（对应不同级别cache大小）
-    // double占8字节，n×n矩阵占 8*n*n 字节
-    // n=128 -> 128KB (L1/L2之间)
-    // n=512 -> 2MB   (L2/L3之间)
-    // n=1024-> 8MB   (超出L3)
-    // n=2048-> 32MB  (远超L3)
+   
     int sizes[] = {64, 128, 256, 512, 1024, 2048, 4096};
     int num_sizes = sizeof(sizes) / sizeof(sizes[0]);
 
@@ -70,14 +65,14 @@ int main() {
         int n = sizes[s];
         init(n);
 
-        // --- 平凡算法计时（重复多次提高精度）---
+        //算法计时
         int repeat = max(1, 1000 / (n + 1));  // 小规模多次，大规模少次
         if (n >= 2048) repeat = 1;
         if (n >= 1024) repeat = max(1, repeat / 2);
 
         double t_start, t_end;
 
-        // 预热（排除第一次cache冷启动影响）
+        // 预热
         naive(n);
 
         t_start = get_time();
@@ -86,7 +81,7 @@ int main() {
         t_end = get_time();
         double time_naive = (t_end - t_start) / repeat / 1000.0;  // 转换为ms
 
-        // --- 优化算法计时 ---
+        // 算法计时
         optimized(n);  // 预热
 
         t_start = get_time();

@@ -73,8 +73,6 @@ double sum_8way(double* arr, int n) {
     return s1+s2+s3+s4+s5+s6+s7+s8;
 }
 
-// 模板递归展开：彻底消除循环（编译期展开）
-// 用模板计算固定长度数组的和，完全无循环
 template<int N>
 struct UnrollSum {
     static double compute(double* arr) {
@@ -89,12 +87,10 @@ struct UnrollSum<1> {
     }
 };
 
-// 用模板展开计算前16个元素（演示用）
 double sum_template_16(double* arr) {
     return UnrollSum<16>::compute(arr);
 }
 
-// 用模板展开处理整个数组（每次处理16个）
 double sum_template(double* arr, int n) {
     double s = 0.0;
     int i;
@@ -105,7 +101,6 @@ double sum_template(double* arr, int n) {
     return s;
 }
 
-// 进阶：探索浮点运算次序对结果的影响
 void check_float_order(int n) {
     cout << "\n=== Floating Point Order Effect (n=" << n << ") ===" << endl;
     init(n);

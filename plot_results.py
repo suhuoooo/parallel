@@ -1,28 +1,14 @@
-"""
-Lab1 实验报告图表生成脚本
-运行方式: python plot_results.py
-依赖: matplotlib, numpy
-安装: pip install matplotlib numpy
-生成的图片保存在 ./images/ 目录下
-"""
-
 import matplotlib.pyplot as plt
 import matplotlib
 import numpy as np
 import os
 
-# 设置字体（支持中文）
 matplotlib.rcParams['font.family'] = 'DejaVu Sans'
 matplotlib.rcParams['axes.unicode_minus'] = False
 plt.rcParams['figure.dpi'] = 150
 
 os.makedirs('./images', exist_ok=True)
 
-# ============================================================
-# 数据定义
-# ============================================================
-
-# --- Task I: 矩阵内积 ---
 ns_matrix = [64, 128, 256, 512, 1024, 2048, 4096]
 
 # O0 编译
@@ -79,16 +65,6 @@ way4_adv_O2   = [0.488,  12.754,  126.19,  4027,   18074]
 way8_adv_O2   = [0.244,   8.250,  251.75,  3529,   23079]
 tmpl_adv_O2   = [0.488,   7.789,  283.63,  3528,   23654]
 
-# cache 大小参考线 (字节)
-# i9-13900H: L2=11776KB, L3=24576KB
-# double=8字节, n*n矩阵 = 8*n*n 字节
-# n=128 -> 128KB
-# n=512 -> 2MB (超L2需要更大n, L2=11.5MB, n=1200左右超L2)
-# n=4096 -> 128MB 超L3
-
-# ============================================================
-# 图1: Task I - 绝对时间对比 (O0 vs O2)
-# ============================================================
 fig, axes = plt.subplots(1, 2, figsize=(12, 5))
 
 # 只取非零有效数据
@@ -123,9 +99,6 @@ plt.savefig('./images/task1_time.png', bbox_inches='tight')
 plt.close()
 print("Saved: task1_time")
 
-# ============================================================
-# 图2: Task I - 加速比对比
-# ============================================================
 fig, ax = plt.subplots(figsize=(8, 5))
 
 valid_O0 = [(ns_matrix[i], speedup_O0[i]) for i in range(len(ns_matrix)) if speedup_O0[i] > 0]
@@ -152,9 +125,6 @@ plt.savefig('./images/task1_speedup.png', bbox_inches='tight')
 plt.close()
 print("Saved: task1_speedup")
 
-# ============================================================
-# 图3: Task I 进阶 - 循环展开对比
-# ============================================================
 fig, axes = plt.subplots(1, 2, figsize=(13, 5))
 
 colors = ['#E74C3C', '#2980B9', '#27AE60', '#E67E22', '#8E44AD']
@@ -185,9 +155,6 @@ plt.savefig('./images/task2_unroll.png', bbox_inches='tight')
 plt.close()
 print("Saved: task2_unroll")
 
-# ============================================================
-# 图4: Task II - 各算法绝对时间对比 (3个优化级别)
-# ============================================================
 fig, axes = plt.subplots(1, 3, figsize=(16, 5))
 
 for ax, (naive_d, w2, w4, rec, title) in zip(axes, [
@@ -213,9 +180,6 @@ plt.savefig('./images/task2_time.png', bbox_inches='tight')
 plt.close()
 print("Saved: task2_time")
 
-# ============================================================
-# 图5: Task II - 加速比热力图
-# ============================================================
 fig, axes = plt.subplots(1, 3, figsize=(15, 4))
 
 algos = ['2-way', '4-way', 'Recursive']
@@ -250,9 +214,6 @@ plt.savefig('./images/task2_speedup_heatmap.png', bbox_inches='tight')
 plt.close()
 print("Saved: task2_speedup_heatmap")
 
-# ============================================================
-# 图6: Task II - 编译优化级别对naive算法的影响
-# ============================================================
 fig, ax = plt.subplots(figsize=(9, 5))
 
 ax.plot(ns_sum_label, naive_sum_O0, 'o-', color='#E74C3C', label='Naive -O0', linewidth=2, markersize=6)
@@ -276,9 +237,6 @@ plt.savefig('./images/task2_compiler_opt.png', bbox_inches='tight')
 plt.close()
 print("Saved: task2_compiler_opt")
 
-# ============================================================
-# 图7: Task I 进阶 - 矩阵算法三种方案对比
-# ============================================================
 fig, axes = plt.subplots(1, 2, figsize=(13, 5))
 
 ns_madv = [64, 128, 256, 512, 1024, 2048, 4096]
